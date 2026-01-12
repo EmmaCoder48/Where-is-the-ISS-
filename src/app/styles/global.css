@@ -1,0 +1,30 @@
+/* RESET UNIVERSAL: Asegura que el padding y el border no afecten el ancho total de los elementos */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* CONFIGURACIÓN BASE DEL DOCUMENTO */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  /* Tipografía limpia para el cuerpo y fondo negro absoluto para la vibra espacial */
+  font-family: "Inter", sans-serif;
+  background-color: #000;
+  color: #fff;
+  /* Desplazamiento suave para los anchor links (#mapa, #hero) */
+  scroll-behavior: smooth;
+}
+
+/* UX DE NAVEGACIÓN AVANZADA */
+html {
+  scroll-behavior: smooth;
+
+  /* SCROLL SNAPPING: Esto hace que el scroll se sienta "magnético". 
+     Cuando el usuario se acerca al final de una sección, el navegador 
+     ajusta automáticamente la posición para que la sección quede perfecta en pantalla. */
+  scroll-snap-type: y proximity;
+}

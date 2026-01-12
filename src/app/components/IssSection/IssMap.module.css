@@ -1,0 +1,47 @@
+/* EL MAPA: Aplicamos un hack de filtros para lograr un look "Dark Mode" espacial */
+.map {
+  height: 400px;
+  width: 80%;
+  max-width: 1000px;
+  margin: 2rem auto;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* HACK TÉCNICO: Invertimos los colores del mapa (blanco a negro) 
+     y ajustamos el tono (hue) para que los océanos se vean oscuros y no naranjas. */
+  filter: invert(1) hue-rotate(180deg) brightness(0.5) contrast(1.2)
+    saturate(0.2);
+}
+
+/* POPUPS DE LEAFLET: Estilizamos los elementos internos de la librería externa */
+/* Usamos :global porque Leaflet renderiza estos elementos fuera de nuestro control directo */
+:global(.leaflet-popup-content-wrapper) {
+  background: rgba(17, 24, 39, 0.9) !important;
+  color: #d1d5db !important;
+  border-radius: 8px !important;
+  font-family: "Courier New", monospace;
+}
+
+:global(.leaflet-popup-tip) {
+  background: rgba(17, 24, 39, 0.9) !important;
+}
+
+/* ANIMACIÓN RADAR: Un pulso visual que indica que el rastreo está activo */
+.issPulse {
+  filter: drop-shadow(0 0 5px rgba(96, 165, 250, 0.5));
+  animation: radar-pulse 1s infinite;
+}
+
+@keyframes radar-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(96, 165, 250, 0.3));
+    transform: scale(1); /* Tamaño normal */
+  }
+  50% {
+    /* El brillo se expande y el icono crece sutilmente */
+    filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.6));
+    transform: scale(1.05);
+  }
+}

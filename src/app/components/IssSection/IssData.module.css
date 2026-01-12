@@ -1,0 +1,100 @@
+/* POSICIONAMIENTO: Flota el panel sobre el mapa o el contenido principal */
+.panelContainer {
+  top: 100px;
+  left: 50px;
+  z-index: 10; /* Asegura que los datos siempre estén visibles sobre el mapa */
+}
+
+/* TARJETA DE DATOS: Estética "Glassmorphism" con bordes industriales */
+.dataCard {
+  background: rgba(10, 15, 25, 0.7);
+  /* Difumina lo que hay detrás para un efecto de vidrio futurista */
+  backdrop-filter: blur(12px);
+  /* Acento lateral azul para jerarquía visual */
+  border-left: 4px solid #60a5fa;
+  border-radius: 4px 15px 15px 4px;
+  padding: 20px;
+  width: 320px;
+  color: white;
+  font-family: "Courier New", Courier, monospace;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ENCABEZADO: Título del panel con línea divisoria sutil */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.headerTitle {
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin: 0;
+  color: #9ca3af;
+}
+
+/* INDICADOR LIVE: Animación de "Recording/Live" para denotar datos en tiempo real */
+.liveDot {
+  width: 8px;
+  height: 8px;
+  background-color: #ef4444; /* Rojo alerta */
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* LAYOUT DE INFORMACIÓN: Estructura limpia para lectura rápida de telemetría */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ETIQUETA: Identificador del dato (ej. LATITUD) */
+.label {
+  font-size: 0.7rem;
+  color: #60a5fa;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+/* VALOR: El dato numérico principal con un resplandor (glow) de pantalla */
+.value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  /* Glow sutil para simular una pantalla CRT o LED industrial */
+  text-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+}
+
+/* ESTADO: Color diferenciado para la ubicación geográfica (Amarillo alerta) */
+.country {
+  font-size: 1rem;
+  color: #facc15;
+}
+
+/* UNIDAD: Metadatos de medida (km/h, °) en menor jerarquía */
+.unit {
+  font-size: 0.6rem;
+  color: #6b7280;
+  margin-left: 4px;
+}

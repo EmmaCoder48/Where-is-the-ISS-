@@ -1,0 +1,99 @@
+/* NAVBAR: Barra superior fija con efecto de cristal (Glassmorphism) */
+.navbar {
+  position: fixed; /* Mantiene la navegación siempre visible al hacer scroll */
+  top: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 50px;
+
+  /* ESTÉTICA: Fondo semitransparente con desenfoque de fondo (blur) */
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  z-index: 1000; /* Asegura que la barra esté por encima de todos los elementos (mapas, fotos, etc.) */
+  font-family: "Courier New", monospace;
+}
+
+/* BRANDING: Contenedor del logo NASA e identificador de misión */
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.agency {
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 5px; /* Espaciado ancho para look de agencia espacial */
+  font-size: 1.2rem;
+}
+
+/* DIVISOR: Línea vertical de acento azul */
+.divider {
+  width: 1px;
+  height: 20px;
+  background: #60a5fa;
+}
+
+.mission {
+  color: #60a5fa;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+/* LINKS: Lista de navegación horizontal */
+.navLinks {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  transition: color 0.3s; /* Transición suave al pasar el mouse */
+}
+
+.navLinks a:hover {
+  color: #fff; /* Cambio a blanco puro en hover para feedback visual */
+}
+
+/* STATUS TAG: Etiqueta de estado en vivo con borde rojo de advertencia */
+.liveStatus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  padding: 5px 12px;
+  border-radius: 4px;
+  color: #ef4444;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+/* ANIMACIÓN: Punto parpadeante para simular transmisión en vivo */
+.blinkDot {
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,76 @@
+/* CONTENEDOR PRINCIPAL: Fondo sólido y borde superior sutil para separar del contenido */
+.footer {
+  width: 100%;
+  background-color: #000;
+  border-top: 1px solid rgba(96, 165, 250, 0.2);
+  padding: 50px 20px;
+  font-family: "Courier New", monospace; /* Tipografía tipo terminal */
+  color: #94a3b8;
+}
+
+/* LAYOUT: Distribución espacial de los 3 bloques informativos */
+.footerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* BLOQUE DE ESTADO: El indicador "latente" del sistema */
+.statusContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ANIMACIÓN DE PULSO: Simula un sistema activo en tiempo real */
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  background-color: #10b981; /* Verde esmeralda para estado 'OK' */
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* TIPOGRAFÍA TÉCNICA: Estilo de datos de baja prioridad */
+.techText {
+  font-size: 0.6rem;
+  margin: 0;
+  opacity: 0.6; /* Menor jerarquía visual */
+  letter-spacing: 1px;
+}
+
+/* LOGO NASA: Estética minimalista con tracking  ancho */
+.logo {
+  color: #fff;
+  font-size: 1.2rem;
+  letter-spacing: 8px; /* Look espacial moderno */
+  margin: 0 0 5px 0;
+  font-weight: 900;
+}
+
+/* RESPONSIVE: Adaptación para dispositivos móviles  */
+@media (max-width: 768px) {
+  .footerContent {
+    flex-direction: column; /* Cambiamos de fila a columna */
+    gap: 30px;
+    text-align: center;
+  }
+  .sectionRight {
+    text-align: center;
+  }
+}
