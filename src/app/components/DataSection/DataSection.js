@@ -14,7 +14,10 @@ export default function DataSection() {
     const fetchCrew = async () => {
       //probamos la llamada a la api
       try {
-        const res = await fetch("http://api.open-notify.org/astros.json");
+        const res = await fetch(
+          "https://api.allorigins.win/raw?url=" +
+            encodeURIComponent("http://api.open-notify.org/astros.json")
+        );
         const data = await res.json();
 
         //filtramos a los astronautas que si estén en la iss (la api nos devuelve de otras naves)
